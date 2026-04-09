@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 시작 페이지</title>
+  <meta name="description" content="날씨와 최신 뉴스를 한눈에 확인하는 개인 시작 홈페이지" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+
+  <!-- 메인 레이아웃 -->
+  <div class="page-wrapper">
+
+    <!-- ===== 상단 헤더: 날짜 + 시계 ===== -->
+    <header class="top-bar">
+      <div class="date-block">
+        <span id="date-str" class="date-text">날짜 로딩 중...</span>
+        <span id="day-str" class="day-text"></span>
+      </div>
+      <div id="clock" class="clock">--:--:--</div>
+      <div class="greeting-block">
+        <span id="greeting" class="greeting-text">안녕하세요 👋</span>
+      </div>
+    </header>
+
+    <!-- ===== 학교 로고 ===== -->
+    <div class="google-logo-wrap">
+      <img src="./logo.png" alt="북일고등학교 로고" class="bugil-logo">
+    </div>
+
+    <!-- ===== 검색 바 ===== -->
+    <section class="search-section">
+      <div class="search-container">
+        <div class="search-engine-tabs">
+          <button class="engine-btn active" data-engine="google" id="btn-google">Google</button>
+          <button class="engine-btn" data-engine="naver" id="btn-naver">Naver</button>
+          <button class="engine-btn" data-engine="youtube" id="btn-youtube">YouTube</button>
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="검색어를 입력하세요..." autocomplete="off" />
+          
+          <button id="mic-btn" class="icon-btn tooltip" aria-label="음성 검색" title="음성 검색">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+            </svg>
+          </button>
+
+          <button id="search-btn" aria-label="검색">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 메인 콘텐츠: 날씨 + 뉴스 ===== -->
+    <main class="main-grid">
+
+      <!-- 날씨 카드 -->
+      <section class="card weather-card" id="weather-section" aria-label="날씨 정보">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a5 5 0 0 1 5 5c0 2.76-2.24 5-5 5S7 9.76 7 7a5 5 0 0 1 5-5z" opacity="0"/>
+              <path d="M6.34 6.34a9 9 0 0 0 0 12.73M17.66 6.34a9 9 0 0 1 0 12.73" opacity="0"/>
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            현재 날씨
+          </h2>
+          <button id="refresh-weather-btn" class="icon-btn" title="새로고침" aria-label="날씨 새로고침">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="weather-content" class="weather-content">
+          <div class="weather-loading">
+            <div class="spinner"></div>
+            <p>위치 정보를 가져오는 중...</p>
+          </div>
+        </div>
+
+        <!-- 주간 예보 -->
+        <div id="forecast-content" class="forecast-row" style="display:none"></div>
+      </section>
+
+      <!-- 뉴스 카드 -->
+      <section class="card news-card" id="news-section" aria-label="뉴스">
+        <div class="card-header news-card-header">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+              <path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>
+            </svg>
+            주요 뉴스
+          </h2>
+          <div class="news-header-right">
+            <button id="refresh-news-btn" class="icon-btn" title="뉴스 새로고침" aria-label="뉴스 새로고침">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+              </svg>
+            </button>
+            <div class="news-tabs">
+              <button class="news-tab active" data-feed="top" id="tab-top">주요 뉴스</button>
+              <button class="news-tab" data-feed="society" id="tab-society">국내 뉴스</button>
+              <button class="news-tab" data-feed="world" id="tab-world">국제 뉴스</button>
+              <button class="news-tab" data-feed="tech" id="tab-tech">IT/과학</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="news-list" class="news-list">
+          <div class="news-loading">
+            <div class="spinner"></div>
+            <p>뉴스를 불러오는 중...</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== 퀵링크 ===== -->
+    <section class="quicklinks-section">
+      <h3 class="ql-title">바로가기</h3>
+      <div class="quicklinks-grid" id="quicklinks-grid">
+        <!-- JS로 렌더링 -->
+      </div>
+      <button class="add-link-btn" id="add-link-btn" title="바로가기 추가">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        추가
+      </button>
+    </section>
+
+  </div><!-- /page-wrapper -->
+
+  <!-- 바로가기 추가 모달 -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title" class="modal-title">바로가기 추가</h3>
+      <label for="link-name-input" class="modal-label">이름</label>
+      <input type="text" id="link-name-input" class="modal-input" placeholder="예: Gmail" />
+      <label for="link-url-input" class="modal-label">URL</label>
+      <input type="url" id="link-url-input" class="modal-input" placeholder="https://..." />
+      <div class="modal-btns">
+        <button id="modal-cancel-btn" class="modal-btn cancel">취소</button>
+        <button id="modal-save-btn" class="modal-btn save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
